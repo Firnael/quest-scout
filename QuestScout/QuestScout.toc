@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Quest Scout
 ## Notes: Quest starts on the world map, with class/profession/dungeon badges, and a "which zone now?" panel.
-## Version: 1.0.0
+## Version: 1.0.1
 ## Notes-frFR: Les débuts de quête sur la carte du monde, avec pastilles classe/métier/donjon, et un panneau « Quelle zone maintenant ? ».
 ## Author: Audron
 ## X-License: MIT
