@@ -5,6 +5,7 @@
 ## Notes-frFR: Les débuts de quête sur la carte du monde, avec pastilles classe/métier/donjon, et un panneau « Quelle zone maintenant ? ».
 ## Author: Audron
 ## X-License: MIT
+## IconTexture: Interface\AddOns\QuestScout\Media\Logo
 ## Dependencies: QuestieDB
 ## OptionalDeps: Questie, TomTom
 ## SavedVariables: QuestScoutDB

@@ -1,3 +1,5 @@
+<img src="logo.png" alt="" width="96" align="right">
+
 # Quest Scout
 
 Addon WoW Forever : les débuts de quête sur la carte du monde, et un panneau « Quelle zone
