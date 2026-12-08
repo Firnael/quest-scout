@@ -72,5 +72,3 @@ montré comment faire marcher des repères avec la manette.
 ## Licence
 
 MIT, voir [LICENSE](LICENSE).
-
-Projet perso. Les conventions et la structure du code sont dans [CLAUDE.md](CLAUDE.md).
