@@ -181,7 +181,7 @@ local function FillTooltip(tip, frame)
         local text = ("[%d] %s"):format(q.level, ns.QuestTitle(q)) .. QuestTags(q)
         if debug then text = text .. (" |cff8c8c8c#%d|r"):format(q.id) end
         if e.state == "open" then
-            tip:AddLine(text, ns.DifficultyColor(q.level, frame.playerLevel))
+            tip:AddLine(text, ns.QuestColor(q, frame.playerLevel))
         else
             tip:AddDoubleLine(text, e.reason, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5)
         end
@@ -334,10 +334,10 @@ local function AcquirePin(pin, rect, entries, playerLevel, level)
     local best = entries[1]
     local icon = frame.Icon
     SetQuestIcon(icon)
-    -- Desaturate first so the tint gives the pure difficulty colour.
+    -- Desaturate first so the tint gives the pure quest colour.
     icon:SetDesaturated(true)
     if best.state == "open" then
-        icon:SetVertexColor(ns.DifficultyColor(best.quest.level, playerLevel))
+        icon:SetVertexColor(ns.QuestColor(best.quest, playerLevel))
         icon:SetAlpha(1)
     else
         icon:SetVertexColor(0.8, 0.8, 0.8) -- silver
@@ -366,6 +366,9 @@ end
 
 local function SortEntries(a, b)
     if a.state ~= b.state then return a.state == "open" end
+    -- The first entry colours the pin: a repeatable quest must not hide a one-time one.
+    local aRepeat, bRepeat = a.quest.repeatable or false, b.quest.repeatable or false
+    if aRepeat ~= bRepeat then return bRepeat end
     return a.quest.level > b.quest.level
 end
 

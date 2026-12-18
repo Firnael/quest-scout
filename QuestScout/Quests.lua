@@ -199,3 +199,9 @@ function ns.DifficultyColor(questLevel, playerLevel)
     if questLevel > GrayLevel(playerLevel) then return 0.25, 0.75, 0.25 end -- green
     return 0.6, 0.6, 0.6                          -- grey
 end
+
+-- Repeatable quests are blue whatever their level, like the game's own blue markers.
+function ns.QuestColor(q, playerLevel)
+    if q.repeatable then return 0.3, 0.6, 1 end
+    return ns.DifficultyColor(q.level, playerLevel)
+end

@@ -9,7 +9,8 @@ pas d'acceptation ni de rendu de quête, pas de route de leveling. Tu choisis o�
 ## Fonctionnalités
 
 - **Repères sur la carte** : un « ! » par donneur de quête, coloré selon la difficulté (comme le
-  jeu). Les quêtes à venir (jusqu'à 3 niveaux au-dessus) sont en gris argenté.
+  jeu). Les quêtes répétables sont en bleu, les quêtes à venir (jusqu'à 3 niveaux au-dessus) en
+  gris argenté.
 - **Pastilles** sur le repère : classe, métier ou donjon.
 - **Plusieurs emplacements** : quand un donneur apparaît à plusieurs endroits, le survol du repère
   affiche un petit point jaune sur chaque emplacement possible.
