@@ -45,6 +45,9 @@ end
 ---------------------------------------------------------------------------
 local blacklist = {}
 
+-- Classic's quest IDs stop here; the quests WoW Forever adds come far above (65000+).
+local LAST_CLASSIC_ID = 9665
+
 local function LoadQuestieBlacklist()
     -- Questie keeps its list of removed/duplicate quests outside QuestieDB.
     if not QuestieLoader then return end
@@ -293,6 +296,7 @@ local function BuildIndex()
                     seasonal = HOLIDAY_SORTS[zoneOrSort] or seasonal[id] or false,
                     warEffort = zoneOrSort == SORT_AQ_WAR_EFFORT or warEffort[id] or false,
                     instance = instance[id] or dungeon and true or false,
+                    new = id > LAST_CLASSIC_ID or ns.Extras.new[id] or false,
                 }
                 ns.questById[id] = q
 

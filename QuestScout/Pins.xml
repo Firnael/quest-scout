@@ -6,6 +6,15 @@
             <Layer level="OVERLAY">
                 <Texture parentKey="Icon" setAllPoints="true"/>
             </Layer>
+            <!-- Bottom of the same "!", over the icon; height and colours set in Pins.lua. -->
+            <Layer level="OVERLAY" textureSubLevel="1">
+                <Texture parentKey="Glow" hidden="true">
+                    <Anchors>
+                        <Anchor point="BOTTOMLEFT"/>
+                        <Anchor point="BOTTOMRIGHT"/>
+                    </Anchors>
+                </Texture>
+            </Layer>
         </Layers>
         <Scripts>
             <OnEnter method="OnEnter"/>

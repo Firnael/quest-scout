@@ -12,6 +12,12 @@ ns.Extras.seasonal = { -- 16 quests
     [4822]=true, [5502]=true, [7905]=true, [7926]=true,
 }
 
+-- Quests new in WoW Forever despite an old ID (the others are found by ID, see Data.lua).
+-- Add them by hand as they are spotted in game.
+ns.Extras.new = {
+    [490]=true,
+}
+
 -- AQ war effort quests QuestieDB files under their zone (Silithus, Ahn'Qiraj).
 ns.Extras.warEffort = { -- 10 quests
     [8780]=true, [8781]=true, [8782]=true, [8783]=true, [8784]=true, [8785]=true, [8786]=true, [8787]=true, [8788]=true, [8789]=true,

@@ -151,7 +151,8 @@ end
 -- Tooltip and hover
 ---------------------------------------------------------------------------
 local KIND_TAGS = { { "class", "classe" }, { "skill", "métier" }, { "instance", "donjon" },
-    { "repeatable", "répétable" }, { "seasonal", "saisonnière" }, { "warEffort", "effort de guerre" } }
+    { "repeatable", "répétable" }, { "seasonal", "saisonnière" }, { "warEffort", "effort de guerre" },
+    { "new", "nouvelle Forever" } }
 
 local function QuestTags(q)
     local tags = {}
@@ -263,17 +264,50 @@ end)
 -- The client's crisp "!" atlas (same as Forever Quest Pins), old texture file as fallback.
 local QUEST_ATLAS = "QuestNormal"
 local QUEST_FILE = "Interface\\GossipFrame\\AvailableQuestIcon"
-local hasAtlas
+local questAtlas -- atlas info, false if the client lacks it
+
+local function QuestAtlas()
+    if questAtlas == nil then
+        questAtlas = C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(QUEST_ATLAS) or false
+    end
+    return questAtlas
+end
 
 local function SetQuestIcon(tex)
-    if hasAtlas == nil then
-        hasAtlas = C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(QUEST_ATLAS) ~= nil or false
-    end
-    if hasAtlas then
+    if QuestAtlas() then
         tex:SetAtlas(QUEST_ATLAS, false)
     else
         tex:SetTexture(QUEST_FILE)
     end
+end
+
+-- Quests new in WoW Forever: the bottom of the "!" drawn again in light blue, fading upwards.
+local GLOW_HEIGHT = 0.65 -- share of the pin
+local GLOW_R, GLOW_G, GLOW_B = 0.35, 0.9, 1
+
+local function HasNewQuest(entries)
+    for _, e in ipairs(entries) do
+        if e.quest.new then return true end
+    end
+    return false
+end
+
+local function SetGlow(frame, shown, size, alpha)
+    local glow = frame.Glow
+    glow:SetShown(shown)
+    if not shown then return end
+    local atlas = QuestAtlas()
+    local left, right, top, bottom = 0, 1, 0, 1
+    if atlas then
+        left, right = atlas.leftTexCoord, atlas.rightTexCoord
+        top, bottom = atlas.topTexCoord, atlas.bottomTexCoord
+    end
+    glow:SetTexture(atlas and (atlas.file or atlas.filename) or QUEST_FILE)
+    glow:SetTexCoord(left, right, bottom - (bottom - top) * GLOW_HEIGHT, bottom)
+    glow:SetHeight(size * GLOW_HEIGHT)
+    glow:SetDesaturated(true)
+    -- The pin's alpha goes in the gradient: SetAlpha could flatten the fade.
+    glow:SetGradient("VERTICAL", CreateColor(GLOW_R, GLOW_G, GLOW_B, alpha), CreateColor(GLOW_R, GLOW_G, GLOW_B, 0))
 end
 
 QuestScoutPinMixin = {}
@@ -333,16 +367,17 @@ local function AcquirePin(pin, rect, entries, playerLevel, level)
 
     local best = entries[1]
     local icon = frame.Icon
+    local alpha = best.state == "open" and 1 or 0.75
     SetQuestIcon(icon)
     -- Desaturate first so the tint gives the pure quest colour.
     icon:SetDesaturated(true)
     if best.state == "open" then
         icon:SetVertexColor(ns.QuestColor(best.quest, playerLevel))
-        icon:SetAlpha(1)
     else
         icon:SetVertexColor(0.8, 0.8, 0.8) -- silver
-        icon:SetAlpha(0.75)
     end
+    icon:SetAlpha(alpha)
+    SetGlow(frame, QuestScoutDB.highlightNew and HasNewQuest(entries), size, alpha)
     ns.SetBadge(frame, QuestScoutDB.badges and ns.PinBadge(entries) or nil, size)
     frame:Show()
     active[#active + 1] = frame

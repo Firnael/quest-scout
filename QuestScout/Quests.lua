@@ -10,6 +10,7 @@ local DEFAULTS = {
     -- Pins
     enabled = true,
     badges = true,          -- class / profession / dungeon icon on pins
+    highlightNew = true,    -- bluish glow at the bottom of pins with a quest new in WoW Forever
     showLocked = true,      -- grey pins for quests unlocked within LOCKED_AHEAD levels
     showLowLevel = false,
     pinBelow = 9,           -- low-level: hide quests this many levels below you (3-15)

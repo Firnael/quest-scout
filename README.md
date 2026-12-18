@@ -11,6 +11,8 @@ pas d'acceptation ni de rendu de quête, pas de route de leveling. Tu choisis o�
 - **Repères sur la carte** : un « ! » par donneur de quête, coloré selon la difficulté (comme le
   jeu). Les quêtes répétables sont en bleu, les quêtes à venir (jusqu'à 3 niveaux au-dessus) en
   gris argenté.
+- **Nouvelles quêtes de Forever** (absentes de Classic) : un éclat bleuté en bas du repère.
+  Désactivable.
 - **Pastilles** sur le repère : classe, métier ou donjon.
 - **Plusieurs emplacements** : quand un donneur apparaît à plusieurs endroits, le survol du repère
   affiche un petit point jaune sur chaque emplacement possible.

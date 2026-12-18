@@ -129,6 +129,8 @@ local function BuildPanel(panel)
     left(Heading(panel, "Repères"))
     left(OptionBox(panel, "enabled", "Afficher les repères de quête"), 6)
     left(OptionBox(panel, "badges", "Pastilles classe / métier / donjon"))
+    left(OptionBox(panel, "highlightNew", "Éclat bleuté sur les nouvelles quêtes de Forever",
+        "Le bas du repère est bleuté si le donneur a une quête qui n'existait pas dans Classic."))
     left(OptionBox(panel, "showLocked", "Quêtes bientôt disponibles en grisé",
         ("Quêtes dont le niveau requis est au plus %d niveaux au-dessus du tien."):format(ns.LOCKED_AHEAD)))
     left(OptionBox(panel, "showOnContinent", "Repères sur les cartes de continent et du monde"))
